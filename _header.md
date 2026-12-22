@@ -12,7 +12,7 @@ This module allows you to deploy Managed DevOps Pools with the following feature
 
 ## Usage
 
-This example deploys a Managed DevOps Pool with private networking.
+This example deploys a Managed DevOps Pool with private networking. `dev_center_project_resource_id` is optional; omit it to create the pool without a Dev Center project.
 
 ```hcl
 module "managed_devops_pool" {

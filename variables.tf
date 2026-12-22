@@ -1,9 +1,3 @@
-variable "dev_center_project_resource_id" {
-  type        = string
-  description = "(Required) The resource ID of the Dev Center project."
-  nullable    = false
-}
-
 variable "location" {
   type        = string
   description = "Azure region where the resource should be deployed."
@@ -192,6 +186,12 @@ DESCRIPTION
     condition     = var.agent_profile_resource_predictions_manual.days_data == null ? true : contains([1, 7], length(var.agent_profile_resource_predictions_manual.days_data))
     error_message = "The days_data list must contain one or seven maps."
   }
+}
+
+variable "dev_center_project_resource_id" {
+  type        = string
+  default     = null
+  description = "(Optional) The resource ID of the Dev Center project the pool belongs to. When `null`, the pool is created without a Dev Center project and `devCenterProjectResourceId` is omitted from the request."
 }
 
 variable "diagnostic_settings" {

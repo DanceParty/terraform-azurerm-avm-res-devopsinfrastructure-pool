@@ -189,10 +189,10 @@ resource "azurerm_dev_center_project" "this" {
 module "managed_devops_pool" {
   source = "../.."
 
-  dev_center_project_resource_id = azurerm_dev_center_project.this.id
   location                       = azurerm_resource_group.this.location
   name                           = "mdp-${random_string.name.result}"
   resource_group_name            = azurerm_resource_group.this.name
+  dev_center_project_resource_id = azurerm_dev_center_project.this.id
   enable_telemetry               = var.enable_telemetry
   fabric_profile_images = [
     {

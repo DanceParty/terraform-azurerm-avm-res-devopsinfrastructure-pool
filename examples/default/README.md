@@ -4,6 +4,8 @@
 
 This deploys the module in its simplest form with the minimum variable inputs for Azure Managed DevOps Pools. It uses public networking.
 
+The pool is created without a Dev Center project because `dev_center_project_resource_id` is optional. The other examples show how to associate the pool with a Dev Center project.
+
 ```hcl
 locals {
   tags = {
@@ -122,9 +124,6 @@ resource "azurerm_resource_group" "this" {
 
 locals {
   resource_providers_to_register = {
-    dev_center = {
-      resource_provider = "Microsoft.DevCenter"
-    }
     devops_infrastructure = {
       resource_provider = "Microsoft.DevOpsInfrastructure"
     }
@@ -142,26 +141,10 @@ resource "azapi_resource_action" "resource_provider_registration" {
   type        = "Microsoft.Resources/subscriptions@2021-04-01"
 }
 
-resource "azurerm_dev_center" "this" {
-  location            = azurerm_resource_group.this.location
-  name                = "dc-${random_string.name.result}"
-  resource_group_name = azurerm_resource_group.this.name
-
-  depends_on = [azapi_resource_action.resource_provider_registration]
-}
-
-resource "azurerm_dev_center_project" "this" {
-  dev_center_id       = azurerm_dev_center.this.id
-  location            = azurerm_resource_group.this.location
-  name                = "dcp-${random_string.name.result}"
-  resource_group_name = azurerm_resource_group.this.name
-}
-
 # This is the module call
 module "managed_devops_pool" {
   source = "../.."
 
-  dev_center_project_resource_id           = azurerm_dev_center_project.this.id
   location                                 = azurerm_resource_group.this.location
   name                                     = "mdp-${random_string.name.result}"
   resource_group_name                      = azurerm_resource_group.this.name
@@ -224,8 +207,6 @@ The following resources are used by this module:
 - [azuredevops_git_repository_file.this](https://registry.terraform.io/providers/microsoft/azuredevops/latest/docs/resources/git_repository_file) (resource)
 - [azuredevops_pipeline_authorization.this](https://registry.terraform.io/providers/microsoft/azuredevops/latest/docs/resources/pipeline_authorization) (resource)
 - [azuredevops_project.this](https://registry.terraform.io/providers/microsoft/azuredevops/latest/docs/resources/project) (resource)
-- [azurerm_dev_center.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/dev_center) (resource)
-- [azurerm_dev_center_project.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/dev_center_project) (resource)
 - [azurerm_resource_group.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/resource_group) (resource)
 - [random_integer.region_index](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/integer) (resource)
 - [random_string.name](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/string) (resource)

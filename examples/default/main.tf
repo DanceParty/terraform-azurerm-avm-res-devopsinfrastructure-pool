@@ -115,9 +115,6 @@ resource "azurerm_resource_group" "this" {
 
 locals {
   resource_providers_to_register = {
-    dev_center = {
-      resource_provider = "Microsoft.DevCenter"
-    }
     devops_infrastructure = {
       resource_provider = "Microsoft.DevOpsInfrastructure"
     }
@@ -135,26 +132,10 @@ resource "azapi_resource_action" "resource_provider_registration" {
   type        = "Microsoft.Resources/subscriptions@2021-04-01"
 }
 
-resource "azurerm_dev_center" "this" {
-  location            = azurerm_resource_group.this.location
-  name                = "dc-${random_string.name.result}"
-  resource_group_name = azurerm_resource_group.this.name
-
-  depends_on = [azapi_resource_action.resource_provider_registration]
-}
-
-resource "azurerm_dev_center_project" "this" {
-  dev_center_id       = azurerm_dev_center.this.id
-  location            = azurerm_resource_group.this.location
-  name                = "dcp-${random_string.name.result}"
-  resource_group_name = azurerm_resource_group.this.name
-}
-
 # This is the module call
 module "managed_devops_pool" {
   source = "../.."
 
-  dev_center_project_resource_id           = azurerm_dev_center_project.this.id
   location                                 = azurerm_resource_group.this.location
   name                                     = "mdp-${random_string.name.result}"
   resource_group_name                      = azurerm_resource_group.this.name

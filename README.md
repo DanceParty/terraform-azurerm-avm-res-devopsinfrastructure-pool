@@ -14,7 +14,7 @@ This module allows you to deploy Managed DevOps Pools with the following feature
 
 ## Usage
 
-This example deploys a Managed DevOps Pool with private networking.
+This example deploys a Managed DevOps Pool with private networking. `dev_center_project_resource_id` is optional; omit it to create the pool without a Dev Center project.
 
 ```hcl
 module "managed_devops_pool" {
@@ -57,12 +57,6 @@ The following resources are used by this module:
 ## Required Inputs
 
 The following input variables are required:
-
-### <a name="input_dev_center_project_resource_id"></a> [dev\_center\_project\_resource\_id](#input\_dev\_center\_project\_resource\_id)
-
-Description: (Required) The resource ID of the Dev Center project.
-
-Type: `string`
 
 ### <a name="input_location"></a> [location](#input\_location)
 
@@ -262,6 +256,14 @@ Default:
   ]
 }
 ```
+
+### <a name="input_dev_center_project_resource_id"></a> [dev\_center\_project\_resource\_id](#input\_dev\_center\_project\_resource\_id)
+
+Description: (Optional) The resource ID of the Dev Center project the pool belongs to. When `null`, the pool is created without a Dev Center project and `devCenterProjectResourceId` is omitted from the request.
+
+Type: `string`
+
+Default: `null`
 
 ### <a name="input_diagnostic_settings"></a> [diagnostic\_settings](#input\_diagnostic\_settings)
 

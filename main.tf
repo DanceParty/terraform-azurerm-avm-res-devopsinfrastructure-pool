@@ -2,11 +2,10 @@ resource "azapi_resource" "managed_devops_pool" {
   location  = var.location
   name      = var.name
   parent_id = "/subscriptions/${local.subscription_id}/resourceGroups/${var.resource_group_name}"
-  type      = "Microsoft.DevOpsInfrastructure/pools@2024-10-19"
+  type      = "Microsoft.DevOpsInfrastructure/pools@2026-06-02"
   body = {
-    properties = {
-      devCenterProjectResourceId = var.dev_center_project_resource_id
-      maximumConcurrency         = var.maximum_concurrency
+    properties = merge(local.dev_center_project_properties, {
+      maximumConcurrency = var.maximum_concurrency
       organizationProfile = {
         kind              = local.version_control_system_type
         organizations     = local.organization_profile.organizations
@@ -43,7 +42,7 @@ resource "azapi_resource" "managed_devops_pool" {
         }
         kind = "Vmss"
       }
-    }
+    })
   }
   retry = {
     error_message_regex = var.managed_devops_pool_retry_on_error

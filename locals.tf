@@ -30,6 +30,10 @@ locals {
       groups = null
     }
   }
+  # azapi sends null body values as-is, so leave the key out when no project is set.
+  dev_center_project_properties = var.dev_center_project_resource_id != null ? {
+    devCenterProjectResourceId = var.dev_center_project_resource_id
+  } : {}
   managed_identities = {
     system_assigned_user_assigned = (var.managed_identities.system_assigned || length(var.managed_identities.user_assigned_resource_ids) > 0) ? {
       this = {
